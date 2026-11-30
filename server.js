@@ -8,7 +8,7 @@ const ordersRouter = require('./src/routes/orders');
 const app = express();
 
 app.use(express.json({ limit: '256kb' }));
-app.use((req, res, next) => {
+app.use((req, res, next) => 
   const start = process.hrtime.bigint();
   res.on('finish', () => {
     const ms = Number(process.hrtime.bigint() - start) / 1e6;
